@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  icon      String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  description   String
+  price         Int
+  originalPrice Int?
+  image         String
+  rating        Float    @default(4.8)
+  featured      Boolean  @default(false)
+  active        Boolean  @default(true)
+  categoryId    String
+  category      Category @relation(fields: [categoryId], references: [id])
+  stockItems    StockItem[]
+  orders        Order[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model StockItem {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  content   String
+  used      Boolean  @default(false)
+  orderId   String?
+  order     Order?   @relation(fields: [orderId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  reference      String      @unique
+  productId      String
+  product        Product     @relation(fields: [productId], references: [id])
+  customerEmail  String
+  customerName   String?
+  amount         Int
+  uniqueAmount   Int
+  // status: PENDING | PAID | DELIVERED | EXPIRED | FAILED
+  status         String      @default("PENDING")
+  qrisString     String?
+  qrisImage      String?
+  paidAt         DateTime?
+  expiresAt      DateTime
+  deliveredItems StockItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
