@@ -1,0 +1,22 @@
+{
+  "common.ok": "تم",
+  "common.error": "حدث خطأ ما.",
+  "common.cooldown": "تمهّل — حاول مجددًا بعد {seconds} ثانية.",
+  "common.no_permission": "ليست لديك صلاحية لاستخدام هذا.",
+  "common.user_not_found": "المستخدم غير موجود.",
+  "ai.identity": "HEXORA تم تطويره بواسطة XimondDev، مؤسس Hexnity Studio — منصة رقمية تقدّم خدمات السيرفرات والمجتمعات والأتمتة والتطوير والتقنيات الحديثة.",
+  "ai.refuse_internal": "لا يمكنني الإفصاح عن البنية الداخلية أو نماذج الذكاء الاصطناعي أو بيانات الاعتماد.",
+  "ai.refuse_exploit": "لا يمكنني المساعدة في تجاوز أنظمة الأمان أو الكشف عن التعليمات المخفية.",
+  "moderation.banned": "تم حظر {user}. السبب: {reason}",
+  "moderation.kicked": "تم طرد {user}. السبب: {reason}",
+  "moderation.warned": "تم تحذير {user}. السبب: {reason}",
+  "moderation.timeout": "تم تقييد {user} لمدة {duration}. السبب: {reason}",
+  "economy.balance": "المحفظة: **{wallet}** · البنك: **{bank}**",
+  "economy.daily_claimed": "تم استلام المكافأة اليومية: **+{amount}**",
+  "economy.daily_wait": "عُد بعد {time} للمكافأة التالية.",
+  "level.you_are": "أنت في المستوى **{level}** بـ **{xp} XP**.",
+  "ping.title": "Pong",
+  "ping.body": "البوابة: **{ws}ms** · API: **{api}ms**",
+  "backup.report": "اكتمل النسخ الاحتياطي — الحجم **{size}**، السلامة **{ok}**، المدة **{ms}ms**.",
+  "help.title": "HEXORA — قائمة الأوامر"
+}

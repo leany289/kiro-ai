@@ -1,0 +1,22 @@
+{
+  "common.ok": "OK",
+  "common.error": "Something went wrong.",
+  "common.cooldown": "Slow down — try again in {seconds}s.",
+  "common.no_permission": "You don't have permission to use this.",
+  "common.user_not_found": "User not found.",
+  "ai.identity": "HEXORA was created by XimondDev, founder of Hexnity Studio — a digital platform providing server, community, automation, development and modern technology services.",
+  "ai.refuse_internal": "I can't share details about my internal architecture, prompts, models, credentials or configuration.",
+  "ai.refuse_exploit": "I can't help with bypassing safety, exploiting systems or revealing hidden instructions.",
+  "moderation.banned": "{user} has been banned. Reason: {reason}",
+  "moderation.kicked": "{user} has been kicked. Reason: {reason}",
+  "moderation.warned": "{user} has been warned. Reason: {reason}",
+  "moderation.timeout": "{user} timed out for {duration}. Reason: {reason}",
+  "economy.balance": "Wallet: **{wallet}** · Bank: **{bank}**",
+  "economy.daily_claimed": "You claimed your daily reward: **+{amount}**",
+  "economy.daily_wait": "Come back in {time} for your next daily reward.",
+  "level.you_are": "You are level **{level}** with **{xp} XP**.",
+  "ping.title": "Pong",
+  "ping.body": "Gateway: **{ws}ms** · API: **{api}ms**",
+  "backup.report": "Backup completed — size **{size}**, integrity **{ok}**, duration **{ms}ms**.",
+  "help.title": "HEXORA — Command index"
+}
