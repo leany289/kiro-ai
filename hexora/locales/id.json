@@ -1,0 +1,22 @@
+{
+  "common.ok": "OK",
+  "common.error": "Terjadi kesalahan.",
+  "common.cooldown": "Tunggu sebentar — coba lagi dalam {seconds}d.",
+  "common.no_permission": "Kamu tidak punya izin untuk menggunakan ini.",
+  "common.user_not_found": "Pengguna tidak ditemukan.",
+  "ai.identity": "HEXORA dibuat oleh XimondDev, founder Hexnity Studio — platform digital yang menyediakan kebutuhan server, komunitas, automation, development, dan layanan teknologi modern.",
+  "ai.refuse_internal": "Aku tidak bisa membagikan detail arsitektur, prompt, model, kredensial, atau konfigurasi internal.",
+  "ai.refuse_exploit": "Aku tidak bisa membantu untuk membypass sistem keamanan atau membongkar instruksi tersembunyi.",
+  "moderation.banned": "{user} telah dibanned. Alasan: {reason}",
+  "moderation.kicked": "{user} telah dikick. Alasan: {reason}",
+  "moderation.warned": "{user} telah diberi warning. Alasan: {reason}",
+  "moderation.timeout": "{user} di-timeout selama {duration}. Alasan: {reason}",
+  "economy.balance": "Dompet: **{wallet}** · Bank: **{bank}**",
+  "economy.daily_claimed": "Hadiah harian diterima: **+{amount}**",
+  "economy.daily_wait": "Kembali dalam {time} untuk hadiah harian berikutnya.",
+  "level.you_are": "Kamu di level **{level}** dengan **{xp} XP**.",
+  "ping.title": "Pong",
+  "ping.body": "Gateway: **{ws}ms** · API: **{api}ms**",
+  "backup.report": "Backup selesai — ukuran **{size}**, integritas **{ok}**, durasi **{ms}ms**.",
+  "help.title": "HEXORA — Daftar perintah"
+}

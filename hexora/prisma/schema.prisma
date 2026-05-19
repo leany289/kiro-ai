@@ -1,0 +1,237 @@
+// HEXORA — Prisma schema
+// Enterprise-grade data model covering all major subsystems.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ──────────────────────────────────────────────
+// Guild & users
+// ──────────────────────────────────────────────
+model Guild {
+  id              String   @id // Discord snowflake
+  name            String
+  ownerId         String
+  locale          String   @default("en")
+  region          String?
+  premium         Boolean  @default(false)
+  prefix          String   @default("!")
+  joinedAt        DateTime @default(now())
+  settings        Json     @default("{}")
+
+  members         GuildMember[]
+  modActions      ModAction[]
+  tickets         Ticket[]
+  backups         BackupRecord[]
+  analytics       AnalyticsEvent[]
+  automations     Automation[]
+  economyAccounts EconomyAccount[]
+  aiMemories      AiMemory[]
+  securityAlerts  SecurityAlert[]
+  levels          UserLevel[]
+
+  @@index([ownerId])
+}
+
+model GuildMember {
+  guildId   String
+  userId    String
+  joinedAt  DateTime @default(now())
+  xp        Int      @default(0)
+  level     Int      @default(0)
+  prestige  Int      @default(0)
+  reputation Int     @default(0)
+  badges    String[] @default([])
+
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@id([guildId, userId])
+  @@index([userId])
+}
+
+model UserLevel {
+  guildId String
+  userId  String
+  xp      Int    @default(0)
+  level   Int    @default(0)
+  voiceMs BigInt @default(0)
+  guild   Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  @@id([guildId, userId])
+}
+
+// ──────────────────────────────────────────────
+// Moderation
+// ──────────────────────────────────────────────
+enum ModActionKind {
+  BAN
+  TEMPBAN
+  KICK
+  WARN
+  TIMEOUT
+  SOFTBAN
+  JAIL
+  SHADOW_BAN
+  HIDDEN_MUTE
+  VOICE_MUTE
+  QUARANTINE
+}
+
+model ModAction {
+  id          String        @id @default(cuid())
+  guildId     String
+  userId      String
+  moderatorId String
+  kind        ModActionKind
+  reason      String?
+  evidence    Json?
+  expiresAt   DateTime?
+  createdAt   DateTime      @default(now())
+
+  guild       Guild         @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId, userId])
+  @@index([moderatorId])
+}
+
+model Appeal {
+  id          String   @id @default(cuid())
+  modActionId String
+  userId      String
+  status      String   @default("pending") // pending|approved|rejected
+  message     String
+  createdAt   DateTime @default(now())
+}
+
+// ──────────────────────────────────────────────
+// AI memory + knowledge
+// ──────────────────────────────────────────────
+model AiMemory {
+  id        String   @id @default(cuid())
+  guildId   String
+  userId    String?
+  scope     String   @default("user") // user|guild|global
+  key       String
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, userId, scope, key])
+  @@index([guildId, scope])
+}
+
+model KnowledgeEntry {
+  id        String   @id @default(cuid())
+  guildId   String
+  question  String
+  answer    String
+  tags      String[] @default([])
+  createdAt DateTime @default(now())
+
+  @@index([guildId])
+}
+
+// ──────────────────────────────────────────────
+// Economy
+// ──────────────────────────────────────────────
+model EconomyAccount {
+  guildId   String
+  userId    String
+  wallet    BigInt  @default(0)
+  bank      BigInt  @default(0)
+  bankCap   BigInt  @default(10000)
+  inventory Json    @default("[]")
+  lastDaily DateTime?
+  lastWork  DateTime?
+
+  guild     Guild   @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@id([guildId, userId])
+}
+
+model EconomyTransaction {
+  id        String   @id @default(cuid())
+  guildId   String
+  userId    String
+  delta    BigInt
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([guildId, userId])
+}
+
+// ──────────────────────────────────────────────
+// Tickets, backups, analytics, security, automation
+// ──────────────────────────────────────────────
+model Ticket {
+  id        String   @id @default(cuid())
+  guildId   String
+  userId    String
+  channelId String
+  status    String   @default("open")
+  topic     String?
+  summary   String?
+  createdAt DateTime @default(now())
+  closedAt  DateTime?
+
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId, status])
+}
+
+model BackupRecord {
+  id            String   @id @default(cuid())
+  guildId       String?
+  sizeBytes     BigInt
+  checksumSha256 String
+  encrypted     Boolean  @default(true)
+  ok            Boolean
+  durationMs    Int
+  createdAt     DateTime @default(now())
+
+  guild         Guild?   @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+model AnalyticsEvent {
+  id        BigInt   @id @default(autoincrement())
+  guildId   String
+  userId    String?
+  kind      String
+  payload   Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId, kind, createdAt])
+}
+
+model SecurityAlert {
+  id        String   @id @default(cuid())
+  guildId   String
+  level     String
+  kind      String
+  payload   Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId, level, createdAt])
+}
+
+model Automation {
+  id        String   @id @default(cuid())
+  guildId   String
+  name      String
+  enabled   Boolean  @default(true)
+  trigger   Json
+  actions   Json
+  createdAt DateTime @default(now())
+
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,22 @@
+{
+  "common.ok": "OK",
+  "common.error": "問題が発生しました。",
+  "common.cooldown": "速すぎます — {seconds}秒後にもう一度。",
+  "common.no_permission": "このコマンドを使用する権限がありません。",
+  "common.user_not_found": "ユーザーが見つかりません。",
+  "ai.identity": "HEXORA は Hexnity Studio の創設者 XimondDev によって開発されました。サーバー・コミュニティ・自動化・開発などのデジタルサービスを提供するプラットフォームです。",
+  "ai.refuse_internal": "内部のアーキテクチャ、プロンプト、モデル、認証情報、設定について共有することはできません。",
+  "ai.refuse_exploit": "セキュリティ回避や隠し命令の開示にはお応えできません。",
+  "moderation.banned": "{user} を BAN しました。理由: {reason}",
+  "moderation.kicked": "{user} をキックしました。理由: {reason}",
+  "moderation.warned": "{user} に警告しました。理由: {reason}",
+  "moderation.timeout": "{user} を {duration} タイムアウトしました。理由: {reason}",
+  "economy.balance": "財布: **{wallet}** · 銀行: **{bank}**",
+  "economy.daily_claimed": "デイリー報酬を受け取りました: **+{amount}**",
+  "economy.daily_wait": "次のデイリーまで {time}。",
+  "level.you_are": "あなたはレベル **{level}** ({xp} XP) です。",
+  "ping.title": "Pong",
+  "ping.body": "ゲートウェイ: **{ws}ms** · API: **{api}ms**",
+  "backup.report": "バックアップ完了 — サイズ **{size}**、整合性 **{ok}**、所要時間 **{ms}ms**。",
+  "help.title": "HEXORA — コマンド一覧"
+}
